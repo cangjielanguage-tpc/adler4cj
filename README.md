@@ -110,7 +110,7 @@ func main() {
 
 ## 开源协议
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](https://gitcode.com/Cangjie-TPC/adler4cj/blob/develop/LICENSE)
 
 ## 参与贡献
 
