@@ -1,8 +1,12 @@
-package adler
+package adler32
 
 import std.math.*
 
+/**
+ * Adler32 校验和算法的实现类
+ */
 public class Adler32 {
+    /** 当前版本号 */
     public static let version = "1.3.1"
 
     private static func ushr(value: Int64, shift: Int64): Int64 {
@@ -17,6 +21,12 @@ public class Adler32 {
         return value << shift
     }
 
+    /**
+     * 计算二进制字符串的 Adler32 校验和
+     * @param bstr 要计算校验和的二进制字符串
+     * @param seed 初始种子值，如果为-1则使用默认种子
+     * @return 计算得到的 Adler32 校验和
+     */
     public static func adler32_bstr(bstr: String, seed: Int64): Int64 {
         var a = 1
         var b = 0
@@ -39,6 +49,13 @@ public class Adler32 {
         }
         return (shl((b % 65521), 16)) | (a % 65521)
     }
+
+    /**
+     * 计算字节数组的 Adler32 校验和
+     * @param buf 要计算校验和的字节数组
+     * @param seed 初始种子值，如果为-1则使用默认种子
+     * @return 计算得到的 Adler32 校验和
+     */
     public static func adler32_buf(buf: Array<UInt8>, seed: Int64): Int64 {
         var a = 1
         var b = 0
@@ -61,6 +78,13 @@ public class Adler32 {
         }
         return (shl((b % 65521), 16)) | (a % 65521)
     }
+
+    /**
+     * 计算UTF-8字符串的 Adler32 校验和
+     * @param str 要计算校验和的UTF-8字符串
+     * @param seed 初始种子值，如果为-1则使用默认种子
+     * @return 计算得到的 Adler32 校验和
+     */
     public static func adler32_str(str: String, seed: Int64): Int64 {
         var a = 1
         var b = 0
