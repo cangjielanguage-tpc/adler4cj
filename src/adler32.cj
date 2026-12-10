@@ -9,8 +9,8 @@ import std.math.*
  * Adler32 校验和算法的实现类
  */
 public class Adler32 {
-    /** 当前版本号 */
-    public static let version = "1.3.1"
+    /** 当前版本号，与 cjpm.toml 中 package.version 保持一致 */
+    public static let version = "1.0.1"
 
     private static func ushr(value: Int64, shift: Int64): Int64 {
         return value >> shift

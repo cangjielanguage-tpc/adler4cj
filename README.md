@@ -5,8 +5,8 @@
 
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.3.1-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.2.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-0.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-毕业-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-HOS/Cloud-brightgreen" style="display: inline-block;" />
@@ -101,7 +101,6 @@ func main() {
 
 ## 约束与限制
 
-- 需要 CangJie 0.53.4 或更高版本
 - 输入数据大小不应超过系统内存限制
 - 校验和结果使用 64 位整数表示
 

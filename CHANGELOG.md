@@ -1,37 +1,9 @@
-# [版本号(例如：0.0.2)]
+## v1.0.1
 
-## Feature
+- 升级仓颉版本至1.2.0
 
-+ Feature1
-+ Feature2
+## v1.0.0
 
-## Bugfix
-
-+ Bugfix1
-+ Bugfix2
-
-## Remove
-
-+ Remove interface/API1
-+ Remove interface/API2
-+ Remove interface/API3
-
-<br>
-
-# [版本号(例如：0.0.1)]
-
-## Feature
-
-+ Feature1
-+ Feature2
-
-## Bugfix
-
-+ Bugfix1
-+ Bugfix2
-
-## Remove
-
-+ Remove interface/API1
-+ Remove interface/API2
-+ Remove interface/API3
+- 支持二进制字符串的 Adler32 校验和计算（adler32_bstr）
+- 支持字节数组的 Adler32 校验和计算（adler32_buf）
+- 支持 UTF-8 字符串的 Adler32 校验和计算（adler32_str）
