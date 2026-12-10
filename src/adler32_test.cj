@@ -112,8 +112,10 @@ public class adler32_test {
         var result = Adler32.adler32_str(near2048, -1)
         @Assert(result != 1)
 
-        // 2. 测试代理对范围边界值
-        let nearSurrogate = "\u{D7FF}\u{D800}\u{DFFF}\u{E000}"
+        // 2. 测试代理区两侧的边界值
+        // 注：\u{D800}~\u{DFFF} 不是合法的 Unicode 标量值，无法出现在仓颉字符串中，
+        // 这里测试代理区两侧最近的有效码点
+        let nearSurrogate = "\u{D7FF}\u{E000}"
         result = Adler32.adler32_str(nearSurrogate, -1)
         @Assert(result != 1)
 
@@ -187,32 +189,26 @@ public class adler32_test {
         var result = Adler32.adler32_str(singlePair, -1)
         @Assert(result != 1)
 
-        // 2. 测试代理对范围边界
-        let surrogatePairs = "\u{D800}\u{DC00}" // 最小代理对
-            + "\u{D801}\u{DC37}" // 中间代理对
-            + "\u{DBFF}\u{DFFF}" // 最大代理对
+        // 2. 测试增补平面字符（UTF-16 中需用代理对表示，仓颉字符串中为单个码点）
+        // 包含 UTF-16 中最小代理对 D800 DC00、代理对 D801 DC37、最大代理对 DBFF DFFF 对应的码点
+        let surrogatePairs = "\u{10000}\u{10437}\u{10FFFF}"
         result = Adler32.adler32_str(surrogatePairs, -1)
         @Assert(result != 1)
 
-        // 3. 测试混合代理对和普通字符
-        let mixedPairs = "A\u{D801}\u{DC37}B" // ASCII + 代理对 + ASCII
+        // 3. 测试混合增补平面字符和普通字符
+        let mixedPairs = "A\u{10437}B" // ASCII + 增补平面字符 + ASCII
         result = Adler32.adler32_str(mixedPairs, -1)
         @Assert(result != 1)
 
-        // 4. 测试连续的代理对
-        let consecutivePairs = "\u{D801}\u{DC37}\u{D801}\u{DC38}\u{D801}\u{DC39}"
+        // 4. 测试连续的增补平面字符
+        let consecutivePairs = "\u{10437}\u{10438}\u{10439}"
         result = Adler32.adler32_str(consecutivePairs, -1)
         @Assert(result != 1)
 
-        // 5. 测试特殊的代理对范围
-        // 测试 c >= 55296 && c < 57344 的边界条件
-        // let value: Array<Rune> = [
-        //     Rune(55296),  // D800 - 最小高代理项
-        //     Rune(56319),  // DBFF - 最大高代理项
-        //     Rune(56320),  // DC00 - 最小低代理项
-        //     Rune(57343)   // DFFF - 最大低代理项
-        // ]
-        let edgeCases = "\u{D800}\u{DBFF}\u{DC00}\u{DFFF}"
+        // 5. 测试增补平面字符的边界码点
+        // 注：单独的代理项（D800~DFFF）不是合法 Unicode 标量值，
+        // 这里测试增补平面的最小/最大码点
+        let edgeCases = "\u{10000}\u{10FFFF}"
         
         result = Adler32.adler32_str(edgeCases, -1)
         @Assert(result != 1)

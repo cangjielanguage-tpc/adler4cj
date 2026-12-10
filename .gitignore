@@ -1,0 +1,41 @@
+# cjpm 构建产物
+target/
+
+# 仓颉插件 / LSP 缓存
+.cache/
+/.vscode
+/.git
+/.idea
+/build
+/bin
+
+# 编译输出文件
+*.cjo
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# IDE
+.idea/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db
+log
+report
+tmp
+.cjpm-history
+module-lock.json
+temp_ci_lib/
+*.macrocall
+.cache
+cjpm.lock
+target
+test_temp
+LLT
+HLT
+UT
+test/
